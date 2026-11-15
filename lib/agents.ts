@@ -230,9 +230,9 @@ This project uses one or more packages that impact the way code is written. Deta
     }
     if (readme) {
         yield `# Overview
-
-The following is an overview of this project.
-`
+        
+        The following is an overview of this project.
+        `
         yield subsection(readme)
     }
 }

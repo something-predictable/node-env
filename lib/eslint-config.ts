@@ -433,8 +433,13 @@ export function configuration(dir: string) {
                     'error',
                     { minimumComparisons: 8 },
                 ],
+                'unicorn/prefer-early-return': 'off',
+                'unicorn/prefer-options-parameter': 'off',
+                'unicorn/prefer-smaller-scope': ['error', { checkTypeAliases: false }],
+                'prefer-options-parameter': 'off', // logger.debug(message: string, error: unknown, fields: object)
                 // Next node
                 'unicorn/prefer-uint8array-base64': 'off',
+                'unicorn/prefer-uint8array-hex': 'off',
                 'unicorn/prefer-temporal': 'off',
                 'unicorn/prefer-iterator-concat': 'off',
             },

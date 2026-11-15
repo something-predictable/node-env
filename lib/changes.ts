@@ -78,10 +78,7 @@ export class Changes {
                 this.#ifChanged('linting', source, s => lint(reporter, path, s, this.#lintCache)),
                 this.#ifChanged('tests', [...source, ...testData], async s => {
                     const outputFiles = await compileResult
-                    if (abort.aborted) {
-                        return false
-                    }
-                    if (!outputFiles) {
+                    if (!outputFiles || abort.aborted) {
                         return false
                     }
                     const tests = outputFiles.filter(f => isTest(f))
@@ -135,7 +132,7 @@ export class Changes {
     }
 
     async #restartIfUpdated(reporter: Reporter) {
-        const myNewVersion = await loadMyVersion(this.#path)
+        const myNewVersion = await loadMyVersion(this.#path, reporter)
         if (!myNewVersion) {
             await uninstall(reporter, this.#path)
             return false

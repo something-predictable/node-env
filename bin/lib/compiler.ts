@@ -60,6 +60,7 @@ export function watch(
         ),
         ...['test/data', 'example/test/data'].map(p => {
             try {
+                // eslint-disable-next-line n/prefer-promises/fs
                 return fs.watch(p, { recursive: true }, (kind, name) => {
                     if (!name) {
                         console.error('Null file changed.')
